@@ -4,7 +4,7 @@ The [workflow](https://github.com/gafapa/tutor/actions/workflows/tests.yml) runs
 
 ## Domain and build
 
-Ubuntu 24.04 and Windows Server 2025 run the domain tests, dependency audit and TypeScript/Vite build. Linux domain/build checks do not qualify a Linux desktop distribution.
+Ubuntu 24.04 and Windows Server 2025 run the domain tests, the dependency audit (moderate for shipped dependencies, critical for the whole tree; see [packaging advisory](development.md#024-packaging-dependency-advisory)) and the TypeScript/Vite build. Linux domain/build checks do not qualify a Linux desktop distribution.
 
 ## Windows portable qualification
 

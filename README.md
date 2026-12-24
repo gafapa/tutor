@@ -61,7 +61,8 @@ Fast local checks:
 ```powershell
 npm test
 npm run build
-npm audit --audit-level=moderate
+npm audit --omit=dev --audit-level=moderate
+npm audit --audit-level=critical
 ```
 
 Full Windows portable qualification, after runtime preparation:
