@@ -2,10 +2,12 @@ import { contextBridge, ipcRenderer } from 'electron';
 import type { TutorAPI } from '../shared/types.js';
 
 const api: TutorAPI = {
+  exportPortfolio: input => ipcRenderer.invoke('tutor:exportPortfolio', input),
   prepareSubjectSupport: input=>ipcRenderer.invoke('tutor:prepareSubjectSupport',input),
   commitSubjectSupport: input=>ipcRenderer.invoke('tutor:commitSubjectSupport',input),
   discardSubjectSupport: input=>ipcRenderer.invoke('tutor:discardSubjectSupport',input),
   prepareStudyPack: input=>ipcRenderer.invoke('tutor:prepareStudyPack',input),
+  discardStudyPack: input=>ipcRenderer.invoke('tutor:discardStudyPack',input),
   reviewStudyAnswer: input=>ipcRenderer.invoke('tutor:reviewStudyAnswer',input),
   saveStudyAnswer: input=>ipcRenderer.invoke('tutor:saveStudyAnswer',input),
   aiConfiguration: () => ipcRenderer.invoke('tutor:aiConfiguration'),

@@ -4,11 +4,11 @@
 
 Tutor Local is a student-controlled learning companion for Windows x64. It runs as a portable executable, stores educational data on the student's computer and lets the student/family choose local or account-based AI, and retrieves the student's own Moodle courses through a strictly read-only connector. Each subject uses a separate Moodle course.
 
-The interface is currently in Spanish. Reports support personal reflection and optional manual sharing with parents or family. Teacher dashboards, remote family accounts, other learning platforms, hosted web applications and mobile distributions are outside the [product scope](docs/product-scope.md).
+The interface offers Spanish, Galician and English, with source documents and student work kept in their original language. Some technical messages retain their source language; complete linguistic review remains pending. Reports support personal reflection and optional manual sharing with parents or family. Teacher dashboards, remote family accounts, other learning platforms, hosted web applications and mobile distributions are outside the [product scope](docs/product-scope.md).
 
 ## Portable use
 
-The current development version is **0.23.1 alpha**. The verified local download is `release/distribution/Tutor-Local-0.23.1-Portable.zip`, with an adjacent SHA-256 file and verification manifest. See [0.23 qualification and limits](docs/windows-0.23.1-verification.md). The binary has not been published to GitHub Releases.
+The current development version is **0.24.0 alpha**. The verified local download is `release/distribution/Tutor-Local-0.24.0-Portable.zip`, with an adjacent SHA-256 file and verification manifest. See [0.24 qualification and limits](docs/windows-0.24-verification.md). The binary has not been published to GitHub Releases.
 
 1. Extract the complete ZIP to a writable local drive or USB drive.
 2. Open `Tutor Local.exe`. Onboarding starts with the school Moodle connection; there is no workspace password.
@@ -23,7 +23,8 @@ Claude/Codex reuse an existing session in the selected official CLI; browser sig
 ## Implemented learning tools
 
 - A shared interface from 1st ESO to 2nd Bachillerato, course-adapted tutoring guidance, five primary navigation options and a compact bottom dock in narrow windows.
-- Reviewed Moodle task/curriculum links, editable estimated unit dates and optional local study tasks. Three-part practice from current Moodle work saves ungraded personal attempts. See [student support](docs/student-experience.md).
+- Reviewed Moodle task/curriculum links, editable estimated unit dates and optional local study tasks. Three-part practice from current Moodle work offers four goals, subject-specific guidance, independent exercise saves and quoted, ungraded feedback. See [student support](docs/student-experience.md) and [0.24 learning support](docs/learning-support-0.24.md).
+- Persisted language, comfortable reading and reduced animation, skip navigation and selected-text reading through available installed local voices.
 - Separate subjects, curriculum, units, materials and versioned sources. Import textual/scanned PDF, DOCX, PPTX, saved HTML, notes and existing subtitle transcripts; images/scanned pages use the selected multimodal model and require text review.
 - Daily planning, timed study sessions, exercises, flashcards, personal mock exams, goals and progress views with supporting evidence.
 - Moodle synchronization, assignments, published feedback/grades, permitted submission/quiz histories, offline originals and attempt comparison. Imported grades do not establish mastery.
@@ -77,7 +78,7 @@ node scripts/prepare-distribution.mjs
 
 The Moodle fixture uses synthetic users; run its tests sequentially because they share a local database/ports. Desktop tests use isolated profiles in `.tools/` and write evidence to `test-results/`. Test profiles and the Qwen test model are excluded from the learner ZIP; required runtimes and the semantic model are included; generative/visual models are optional downloads. `release/win-unpacked` is a testing intermediate without the portable marker. The optional legacy installer uses `npm run dist:installer` and has a separate qualification path.
 
-Historical 0.21 local qualification records **222 domain tests and 25 packaged workflows**, including the extracted/relocated ZIP, native resources, local models, report PDFs and live read-only Moodle source preparation. See [Windows 0.21 verification](docs/windows-0.21-verification.md) for bytes, hash and limits. The build is unsigned; a second computer/account and clean consumer Windows remain unverified. Hosted CI results must be checked separately for the relevant commit.
+Current 0.24 local qualification records **249 domain tests and 29 packaged workflows**, including the extracted/relocated ZIP, native resources, local models and report PDF text/rendering. Moodle desktop checks use an isolated real Moodle 4.5 fixture. See [Windows 0.24 verification](docs/windows-0.24-verification.md) for bytes, hash and limits. The build is unsigned; a second computer/account and clean consumer Windows remain unverified. The production audit is clean, while a packaging-tool advisory remains in the development dependency tree. Hosted CI results must be checked separately for the relevant commit.
 
 ## Documentation
 

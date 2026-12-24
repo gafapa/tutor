@@ -1,6 +1,7 @@
 import type { CurriculumKind } from './education.js';
 export type AIProvider = 'local' | 'codex' | 'claude';
 export interface LearningSetup {
+  language?: 'es'|'gl'|'en'; comfortableReading?: boolean; reduceMotion?: boolean;
   schoolYear?: import('./student.js').SchoolYear; acceleration?: 'auto'|'cpu';
   onboardingCompleted?: boolean; aiProvider?: AIProvider; cloudConsent?: boolean; localModelId?: string;
   codexExecutable?: string; claudeExecutable?: string;

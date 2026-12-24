@@ -35,3 +35,10 @@ Run `npm test`, `npm run build`, `npm audit --audit-level=moderate` and `git dif
 ## Source and binary publication
 
 Pushes to `main` trigger checks without publishing a binary release. Stable version tags trigger fresh qualification and the separate publishing job. Source publication does not change a previously built ZIP's provenance: retain its original hash, source base/dirty state and qualification limits. See [CI](ci.md).
+
+
+## 0.24 packaging dependency advisory
+
+The 0.24 audit found no production dependency vulnerabilities with `npm audit --omit=dev --audit-level=moderate`. The full development tree still reports 15 moderate affected dependency nodes for one [minimatch advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249). electron-builder 26.18.0 was evaluated and did not clear the advisory. Packaging is pinned to the previously qualified 26.15.3 for reproducibility; the development-tree advisory remains. The automatic forced remedy proposes an incompatible downgrade and was not applied.
+
+Build patterns come from the repository's packaging configuration. This is a development-tool advisory, not a clean full-tree audit. Recheck upstream packaging updates before publication, and distinguish production audit results from the complete development audit in qualification records. Hosted CI success is not inferred from local checks.

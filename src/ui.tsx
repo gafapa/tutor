@@ -1,4 +1,6 @@
 import { useEffect, useRef, useId, type ReactNode } from 'react';
+import ReadingTools from './components/ReadingTools';
+import { t, interfaceLanguage } from './i18n';
 import { X, ShieldCheck, ArrowRight, LoaderCircle } from 'lucide-react';
 import type { Mastery, Confidence, Snapshot, Subject, Attempt } from '../shared/types';
 
@@ -14,10 +16,10 @@ export interface PageProps {
   onEditSubject(subject: Subject): void;
 }
 export const statuses: Record<Mastery, { name: string; className: string }> = {
-  consolidated: { name: 'Consolidado', className: 'green' },
-  progress: { name: 'En progreso', className: 'blue' },
-  reinforce: { name: 'Necesita refuerzo', className: 'orange' },
-  unseen: { name: 'Sin evidencias', className: 'neutral' }
+  consolidated: { get name() { return t('Consolidado'); }, className: 'green' },
+  progress: { get name() { return t('En progreso'); }, className: 'blue' },
+  reinforce: { get name() { return t('Necesita refuerzo'); }, className: 'orange' },
+  unseen: { get name() { return t('Sin evidencias'); }, className: 'neutral' }
 };
 export const confidenceNames: Record<Confidence, string> = { low: 'Baja', medium: 'Media', high: 'Alta' };
 export function outcomeName(outcome: Attempt['outcome']) { return { correct: 'Correcto', incorrect: 'Por revisar', partial: 'Parcial', ungraded: 'Sin corregir' }[outcome]; }
@@ -45,14 +47,14 @@ export function Modal({ title, children, onClose, wide = false }: { title: strin
   }, []);
   return <dialog ref={dialog} className={`modal ${wide ? 'wide' : ''}`} aria-labelledby={titleId} onCancel={event => { event.preventDefault(); onClose(); }} onClick={event => { if (event.target === dialog.current) { const box=dialog.current.getBoundingClientRect(); if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)onClose(); } }}>
     <div className="modal-heading"><h2 id={titleId}>{title}</h2><button className="icon-button" aria-label="Cerrar" onClick={onClose}><X size={20} /></button></div>
-    {children}
+    <ReadingTools language={interfaceLanguage()} inline/>{children}
   </dialog>;
 }
 export function errorMessage(error: unknown) {
   const message = error instanceof Error ? error.message : String(error);
-  return message.replace(/^Error invoking remote method '[^']+': (?:Error: )?/, '').replace(/^Error: /, '');
+  return t(message.replace(/^Error invoking remote method '[^']+': (?:Error: )?/, '').replace(/^Error: /, ''));
 }
-export function dateLabel(value: string) { return new Intl.DateTimeFormat('es', { day: 'numeric', month: 'short' }).format(new Date(value)); }
+export function dateLabel(value: string) { return new Intl.DateTimeFormat(interfaceLanguage(), { day: 'numeric', month: 'short' }).format(new Date(value)); }
 export function relativeDate(value: string) {
   const days = Math.floor((Date.now() - new Date(value).getTime()) / 86400000);
   return days === 0 ? 'Hoy' : days === 1 ? 'Ayer' : dateLabel(value);

@@ -36,7 +36,7 @@ export class CodexAccount {
         else if (value.method) this.notifications.forEach(fn => fn(value.method, value.params));
       } catch { /* Non-protocol output never becomes educational content. */ }
     });
-    await this.request('initialize', { clientInfo: { name: 'tutor_local', title: 'Tutor Local', version: '0.23.0' } });
+    await this.request('initialize', { clientInfo: { name: 'tutor_local', title: 'Tutor Local', version: '0.24.0' } });
     child.stdin.write(JSON.stringify({ method: 'initialized', params: {} })+'\n');
     const configuration=await this.request('config/read',{includeLayers:false});
     this.disabledMCP=Object.fromEntries(Object.keys(configuration.config?.mcp_servers??{}).map(name=>[name,{enabled:false}]));

@@ -1,0 +1,33 @@
+# Learning support and interface 0.24
+
+This increment develops subject practice, Moodle failure recovery qualification, interface languages and accessible reading. Portfolio exports from the preceding increment remain unchanged; full-history export and attachment work are outside this increment.
+
+## Practice from Moodle
+
+The student chooses a balanced pack, foundational support, transfer to a different context or preparation for a test. The three exercises still cover recall, application and reasoning. Guidance distinguishes mathematics/physics/chemistry, languages, humanities, life sciences and technology from the subject name, with a general fallback. These are transparent prompting rules, not a diagnosis or a guarantee of subject expertise. A misleading subject name can select an unsuitable profile; source instructions and student review remain necessary.
+
+Three identical statements are rejected even when their kind labels differ. Exercises must contain their required excerpts/data and cannot assume an absent passage or diagram. This prompting rule still requires human review; literal quote checks do not establish that a generated interpretation is correct. Generated hints/checkpoints remain suggestions. Each comment quotes the actual student answer and a literal supporting excerpt from the exercise/original assignment, identifies supported strengths/improvements and proposes a next step without assigning a grade. A saved attempt retains applicable AI feedback, the original activity quote and its revision. Feedback for an earlier answer is not attached to a changed answer.
+
+Switching among exercises retains answers, reflections, hints and feedback while the window stays open. Each exercise can be saved once. Exact repeated save requests are idempotent; a conflicting request is rejected. Saving one exercise leaves the rest available. Closing discards unsaved drafts and releases the pack; drafts are not a persistent assessment session. Saved work remains ungraded and cannot increase mastery automatically. Moodle revision/withdrawal checks still invalidate the pack.
+
+## Moodle resilience
+
+`tests/moodle-resilience.test.ts` uses a deterministic HTTP double to exercise expired credentials, lost enrolment, malformed responses, denied submission/grade access, cancellation, and visibility withdrawal/reappearance. Failed reads preserve earlier items, versions, tasks, materials and work; a later successful read can recover without duplicate tasks. Partial submission/grade access does not prevent unrelated content updates. These checks do not qualify every school configuration and never mutate a production Moodle site. Existing tests against an isolated real Moodle remain a separate qualification step.
+
+## Languages and accessible reading
+
+The interface offers Spanish, Galician and English during onboarding and in preferences. Authored React copy is localized during the build; source names, Moodle originals, student answers, quotations and saved educational records retain their language. The tutor/practice language follows the preference unless the student asks otherwise or a language-learning task requires another language. Some technical provider/server messages retain their original language. Generated translations receive representative editorial review; a complete linguistic review remains pending.
+
+`scripts/interface-copy.mjs` wraps authored literal text and human-facing attributes. Machine identifiers/classes and runtime learner content are excluded. Top-level labels use getters so they follow language changes. Generated calls use a collision-free import alias, including inside callbacks that use `t` as a variable. Placeholders and whitespace boundaries are retained. Catalog coverage and shadowing regression tests protect source copy and rendering. The optional preparation script translates public interface text through a local model or the official Claude CLI with tools disabled; it never supplies student data.
+
+Preferences persist interface language, comfortable reading spacing and reduced animation alongside the existing text-size/contrast controls. A skip link targets the main content. Reading controls are available both on the main screen and inside dialogs. Explicit selection can be spoken only through an installed `localService` voice matching the chosen language; no remote voice is selected. Voice availability depends on Windows. The desktop regression uses a synthetic speech engine to check selection/local-voice filtering, not actual audible output on every computer.
+
+## Qualification boundaries
+
+`npm run test:interface` checks language switching/restart, unchanged source content, reading preferences, local-only voice selection and narrow layouts. `npm run test:student` checks practice and curriculum support. `npm run test:learning:quality` runs actual inference with synthetic tasks; it defaults to Gemma 4 E4B and accepts `--provider=claude`, `--practice-only` and `--vision-only`.
+
+The final real-provider practice run used the official Claude CLI and passed five synthetic subjects (mathematics, Galician, history, biology and technology), including distinct statements and grounded citations. Its receipt is `test-results/learning-support-practice-claude-verification.json`. This does not establish pedagogical correctness or efficacy. Earlier native-model practice runs exposed unsupported passages/citations and motivated stricter prompts, quote enums and bounded repair. A final complete Gemma practice rerun was deferred because of available memory; it is not qualified across those five subjects.
+
+Actual native Gemma 4 E4B image inference separately passed exact-transcription assertions for three synthetic equation images, including a handwriting-style font, and preserved the deliberately incorrect `2 + 2 = 5` example. The completed checks are recorded in `test-results/learning-support-qa.log`; subsequent practice-only runs replaced the aggregate JSON receipt, so the earlier raw image outputs are not retained there. A handwriting-style font is not real handwriting. The isolated real Moodle fixture also passed `npm run test:moodle`; production school permissions and content diversity remain broader than that fixture.
+
+The user confirmed that no real handwritten work and no second computer are available. Representative real handwriting/formula documents, another Windows account/computer, clean Windows and educational efficacy remain unqualified. Portable relocation on the current host is tested separately and does not close those gaps. No new export/attachment capability is claimed here.

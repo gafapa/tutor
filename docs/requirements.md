@@ -1,6 +1,6 @@
 # Requirements and implementation evidence
 
-This matrix describes the student-first Windows x64 portable application at version 0.23.1 alpha, educational schema 18. The [product scope](product-scope.md) supersedes historical requirements. All 80 original identifiers remain stable; excluded features do not count as completed work.
+This matrix describes the student-first Windows x64 portable application at version 0.24.0 alpha, educational schema 18. The [product scope](product-scope.md) supersedes historical requirements. All 80 original identifiers remain stable; excluded features do not count as completed work.
 
 **Implemented** means inspected implementation/checks cover the supported behavior. **Partial** means capability or qualification is incomplete. **Pending** means sufficient implementation is absent. **Out of scope** means excluded. Implemented rules may still need educational validation; tests do not establish learning effectiveness.
 
@@ -28,7 +28,7 @@ The [Moodle-first alpha contract](moodle-first-alpha.md) supersedes older encryp
 | 16 | Contextual tutor. | Partial: bounded materials, estimates, accepted observations and strategies; subject-level quality evaluation remains pending. |
 | 17 | Progressive hints and verified steps. | Partial: guided attempts before hints, deterministic arithmetic and help history. Arbitrary reasoning/conversational verification remains pending. See [guided cycle](guided-learning-cycle.md). |
 | 18 | Simple reformulation, visuals, examples and analogies. | Partial: explanation mode; specific controls remain pending. |
-| 19 | Practice adapted to difficulty/errors. | Partial: bank, numerical variants and source-linked recall/application/reasoning packs adapted to personal work, feedback and course; broader subject diversity/adaptation remains pending. |
+| 19 | Practice adapted to difficulty/errors. | Partial: bank, numerical variants and source-linked recall/application/reasoning packs adapted to personal work, feedback and course; 0.24 adds mathematics, language, humanities, science and technology prompting profiles plus foundational/transfer/test goals, distinct statements, retained per-exercise drafts and independently saved attempts. Broader subject quality and curricular bank coverage remain pending; see [0.24 support](learning-support-0.24.md). |
 | 20 | Reinforcement and later independent check. | Partial: confirmed difficulties, persistent sequential practice, later-day no-hint checks, reminders/retries. General open-work correction and educational validation remain pending. |
 | 21 | Open problems, real applications and deeper content. | Partial: projects support comparison/application/reflection; systematic adaptation/content selection remains pending. |
 | 22 | Daily study, review and task planning. | Implemented for local data, shared activities, ordering and budgets; planning/connections checks. |
@@ -53,12 +53,12 @@ The [Moodle-first alpha contract](moodle-first-alpha.md) supersedes older encryp
 | 41 | Relevant retrieval within bounded subject context. | Partial: hybrid retrieval, bundled E5 INT8 and citations; real-material/student evaluation remains pending. |
 | 42 | Retrieve materials with personal evidence. | Partial: bounded materials, attempts, observations/strategies; broader coverage/relevance validation remains pending. |
 | 43 | Bound dynamic context. | Implemented with checked limits; prompt tests. |
-| 44 | Local engine configuration and portable data. | Partial: local engine/format; six pinned models, automatic Vulkan/CPU selection and CPU fallback. Optional Claude/Codex account integrations now exist; real signed-in inference remains to be qualified. |
+| 44 | Local engine configuration and portable data. | Partial: local engine/format; six pinned models, automatic Vulkan/CPU selection and CPU fallback. Official Claude/Codex sessions completed real tutoring, JSON and selected-image requests with synthetic context on this host; broader account/hardware qualification remains pending. |
 | 45 | Local classification, anonymization, embeddings and analysis. | Partial: inference, embeddings and quoted proposals; anonymization/broad validation remain pending. |
 | 46 | Minimize, encrypt, delete and export data. | Partial: readable local history, protected credentials, optional encrypted backups, deletion and export; expanded identity separation remains pending. |
 | 47 | Local use without a product account. | Implemented: empty-profile startup; Moodle authentication only for connection. |
 | 48 | Mobile, hosted web or PWA. | Out of scope: portable Windows x64 only. |
-| 49 | Full JSON/CSV/PDF and portfolio export. | Partial: full JSON/encrypted backups and selected report formats; full-history CSV/PDF and portfolio export remain pending. |
+| 49 | Full JSON/CSV/PDF and portfolio export. | Partial: full JSON/encrypted backups, selected report formats and packaged subject portfolio HTML/JSON with full work and linked evidence; full-history CSV/PDF and attachments remain pending and were excluded from the 0.24 increment. See [portfolio export](portfolio-export.md). |
 | 50 | Import earlier results/history. | Partial: own backups, available Moodle attempts and permitted quizzes; general CSV/history import and unavailable remote history remain pending. |
 | 51 | Student control and optional family sharing. | Implemented: local workspace/manual selected reports; no remote accounts or automatic delivery. |
 | 52 | Personal tutor help/feedback configuration. | Partial: conversational modes; finer controls remain pending. Teacher policies are excluded. |
@@ -73,8 +73,8 @@ The [Moodle-first alpha contract](moodle-first-alpha.md) supersedes older encryp
 | 61 | Semantic history/evolution queries. | Partial: hybrid search, explicit filters, pagination/originals; temporal-query interpretation and relevance evaluation remain pending. |
 | 62 | Compare earlier/current work. | Partial: report/Moodle comparison, comments, quiz points, line changes and reflections. Automatic strategy explanations/general comparison remain pending. See [comparison](moodle-attempt-comparison.md). |
 | 63 | Examples adapted to interests, level and errors. | Partial: level/attempt context; interests/controls remain pending. |
-| 64 | Galician, Spanish and English interface, including CLIL. | Pending: Spanish interface; model/retrieval languages are separate. |
-| 65 | Simplified text, voice, dictation, contrast and size. | Partial: contrast/text size; other supports remain pending. |
+| 64 | Galician, Spanish and English interface, including CLIL. | Partial: authored React interface in Spanish, Galician and English, persisted selection, source-content isolation and course-aware response-language guidance. Technical provider messages and saved originals may retain their language. Complete linguistic/CLIL educational review remains pending; interface checks and catalog coverage. |
+| 65 | Simplified text, voice, dictation, contrast and size. | Partial: contrast/text size, comfortable spacing, reduced animation, skip navigation and explicit selected-text reading with installed local Windows voices. Speech selection/filtering is checked with a synthetic engine; actual voice availability, dictation and broader assistive-technology evaluation remain pending. |
 | 66 | Photo, handwriting, audio, PDF and screenshot input. | Partial: reviewed image/PDF multimodal reading with selection/rotation/zoom; audio/handwriting qualification remains pending. |
 | 67 | Interpret handwriting and locate errors. | Partial: reviewed multimodal reading/transcription and numerical analysis; handwriting/complex formulas remain unqualified. Printed fixtures do not establish handwriting accuracy. |
 | 68 | Step feedback and first problematic calculation. | Partial: supported equalities/guided arithmetic; units, algebra and general reasoning require review. |
@@ -93,8 +93,10 @@ The [Moodle-first alpha contract](moodle-first-alpha.md) supersedes older encryp
 
 ## Verification and priorities
 
-The [0.23 local qualification](windows-0.23-verification.md) records the current build and checks. Live Moodle source preparation was read-only; the complete guided cycle uses synthetic data and a simulated later date. The build is unsigned. Another Windows account/computer, clean consumer Windows and educational efficacy remain unqualified. Hosted CI must be checked for the exact commit.
+The [0.24 local qualification](windows-0.24-verification.md) records 249 domain tests and 29 packaged workflows. Moodle desktop checks use an isolated real Moodle 4.5 fixture; the complete guided cycle uses synthetic data and a simulated later date. The build is unsigned. Another Windows account/computer, clean consumer Windows, real handwriting and educational efficacy remain unqualified. Hosted CI must be checked for the exact commit.
 
-Priorities are broader subject practice/feedback quality, additional Moodle scenarios, complete local exports, accessible input and real handwriting/formula evaluation. One correct later check does not establish consolidation. Teacher features, other platforms and hosted application distribution are excluded rather than backlog items.
+The qualified 0.24.0 ZIP includes the preceding [subject portfolio HTML/JSON export](portfolio-export.md), with complete work text, reflections and linked evidence, plus practice goals, independent exercise saves, grounded reviews and interface/reading preferences. Full-history CSV/PDF and portfolio attachments remain pending and were explicitly excluded from this increment.
+
+Priorities are broader real-material subject practice/feedback quality, additional school configurations, accessible input, linguistic review and real handwriting/formula evaluation. Further export work remains deferred under the current instruction. One correct later check does not establish consolidation. Teacher features, other platforms and hosted application distribution are excluded rather than backlog items.
 
 Each increment needs usable interaction, durable migration/data handling and appropriate verification. Historical totals cannot serve as a completion score. See [verification history](verification-history.md) and the [documentation index](README.md).

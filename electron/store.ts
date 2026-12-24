@@ -202,7 +202,7 @@ export class Store {
       flashcards, cardReviews, cardRevisions: this.list<FlashcardRevision>('card_revisions'),
       cardSchedules: flashcards.filter(c => c.approved).map(card => scheduleCard(card, cardReviews)),
       portfolio: this.list<PortfolioEntry>('portfolio'), events: this.list<EducationalEvent>('events'),
-      settings: { schoolYear:settings.schoolYear, acceleration:settings.acceleration, name: settings.name, dailyMinutes: settings.dailyMinutes, largeText: settings.largeText, highContrast: settings.highContrast, onboardingCompleted: settings.onboardingCompleted, aiProvider: settings.aiProvider, cloudConsent: settings.cloudConsent, localModelId: settings.localModelId, codexExecutable: settings.codexExecutable, claudeExecutable: settings.claudeExecutable }
+      settings: { language:settings.language, comfortableReading:settings.comfortableReading, reduceMotion:settings.reduceMotion, schoolYear:settings.schoolYear, acceleration:settings.acceleration, name: settings.name, dailyMinutes: settings.dailyMinutes, largeText: settings.largeText, highContrast: settings.highContrast, onboardingCompleted: settings.onboardingCompleted, aiProvider: settings.aiProvider, cloudConsent: settings.cloudConsent, localModelId: settings.localModelId, codexExecutable: settings.codexExecutable, claudeExecutable: settings.claudeExecutable }
     };
   }
 

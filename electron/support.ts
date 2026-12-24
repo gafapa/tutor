@@ -29,6 +29,28 @@ export function validateSchedule(value:unknown,subjectId:string,snapshot:Omit<Sn
 export function sourceTask(snapshot:Omit<Snapshot,'model'|'storagePath'>,task:StudyTask){const item=snapshot.lmsItems.find(item=>item.id===task.lms?.itemId&&item.active);if(!item||item.data.kind!=='activity')return;return item;}
 export const exerciseRow=z.object({kind:z.enum(['recall','application','reasoning']),title:z.string().trim().min(1).max(120),statement:z.string().trim().min(10).max(4000),hints:z.array(z.string().trim().min(1).max(1000)).min(1).max(3),checkpoints:z.array(z.string().trim().min(1).max(1000)).min(1).max(5),quote:z.string().min(5).max(500)}).strict();
 export const packSchema={type:'object',properties:{exercises:{type:'array',minItems:3,maxItems:3,items:{type:'object',properties:{kind:{type:'string',enum:['recall','application','reasoning']},title:{type:'string',minLength:1,maxLength:120},statement:{type:'string',minLength:10,maxLength:4000},hints:{type:'array',minItems:1,maxItems:3,items:{type:'string',minLength:1,maxLength:1000}},checkpoints:{type:'array',minItems:1,maxItems:5,items:{type:'string',minLength:1,maxLength:1000}},quote:{type:'string',minLength:5,maxLength:500}},required:['kind','title','statement','hints','checkpoints','quote'],additionalProperties:false}}},required:['exercises'],additionalProperties:false};
-export function validateExercises(value:unknown,source:string):StudyExercise[]{const rows=z.array(exerciseRow).length(3).parse(value);if(new Set(rows.map(row=>row.kind)).size!==3||rows.some(row=>!source.includes(row.quote)))throw new Error('La práctica no cubre las tres formas de trabajar o inventa una referencia.');return rows;}
-export function validateAnswerReview(value:unknown,answer:string):AnswerReview {const row=z.object({observations:z.array(z.object({quote:z.string().min(1).max(1000),comment:z.string().min(1).max(1500)}).strict()).max(5),nextStep:z.string().min(1).max(1500)}).strict().parse(value);if(row.observations.some(o=>!answer.includes(o.quote)))throw new Error('El comentario no cita tu respuesta.');return row;}
+export const answerReviewSchema={type:'object',properties:{observations:{type:'array',maxItems:3,items:{type:'object',properties:{quote:{type:'string',minLength:1,maxLength:300},basisQuote:{type:'string',minLength:5,maxLength:300},comment:{type:'string',minLength:1,maxLength:700}},required:['quote','basisQuote','comment'],additionalProperties:false}},nextStep:{type:'string',minLength:1,maxLength:800}},required:['observations','nextStep'],additionalProperties:false};
+export function practiceQuotes(source:string){
+  const lines=source.split('\n').map(line=>line.trim()).filter(line=>line.length>=5);
+  const body=source.split('\n').slice(1).map(line=>line.trim()).filter(line=>line.length>=5);
+  const quotes=[...new Set((body.length?body:lines).map(line=>line.slice(0,240)))].slice(0,5);
+  if(!quotes.length)throw new Error('Falta un enunciado suficiente para preparar una práctica desde Moodle.');
+  return quotes;
+}
+export function groundedPackSchema(quotes:string[]){
+  const exercises=packSchema.properties.exercises,items=exercises.items;
+  return {...packSchema,properties:{exercises:{...exercises,items:{...items,properties:{...items.properties,quote:{type:'string',enum:quotes}}}}}};
+}
+export function validateExercises(value:unknown,source:string):StudyExercise[]{const rows=z.array(exerciseRow).length(3).parse(value);if(new Set(rows.map(row=>row.kind)).size!==3||rows.some(row=>!source.includes(row.quote))||new Set(rows.map(row=>row.statement.toLocaleLowerCase().replace(/\s+/g,' ').trim())).size!==3)throw new Error('La práctica no cubre las tres formas de trabajar o inventa una referencia.');return rows;}
+function exactReviewQuote(source:string,quote:string){
+  if(source.includes(quote))return quote;
+  const pattern=quote.trim().split(/\s+/).map(word=>word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s+');
+  const match=pattern?source.match(new RegExp(pattern)):null;
+  if(!match||match[0].length>300)throw new Error('El comentario no cita tu respuesta o el enunciado de origen dentro del límite permitido.');
+  return match[0];
+}
+export function validateAnswerReview(value:unknown,answer:string,basis:string):AnswerReview {
+  const row=z.object({observations:z.array(z.object({quote:z.string().min(1).max(300),basisQuote:z.string().min(5).max(300),comment:z.string().min(1).max(700)}).strict()).max(3),nextStep:z.string().min(1).max(800)}).strict().parse(value);
+  return {...row,observations:row.observations.map(observation=>({...observation,quote:exactReviewQuote(answer,observation.quote),basisQuote:exactReviewQuote(basis,observation.basisQuote)}))};
+}
 export function addDays(value:string,count:number){const date=new Date(value+'T12:00:00Z');date.setUTCDate(date.getUTCDate()+count);return date.toISOString().slice(0,10);}

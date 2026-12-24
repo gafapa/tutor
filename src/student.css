@@ -33,3 +33,16 @@ label{font-size:14px}input:not([type=checkbox]):not([type=radio]),select{min-hei
 
 .mobile-close{display:none}
 @media(max-width:760px){.sidebar.mobile-menu .sidebar-bottom{display:block;margin-top:16px}.sidebar.mobile-menu .sidebar-bottom .profile{display:none}.sidebar.mobile-menu .mobile-close{display:flex;margin-bottom:20px;align-self:flex-end}.app-shell:has(.mobile-menu) .workspace{visibility:hidden}}
+
+.skip-link{position:fixed;top:8px;left:16px;z-index:1000;background:var(--forest);color:white;padding:12px 18px;transform:translateY(-150%)}
+.skip-link:focus{transform:translateY(0)}
+.reading-tools{position:fixed;right:20px;bottom:10px;z-index:20;background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:4px 10px;max-width:min(500px,calc(100vw - 24px));display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.reading-tools [role=status]:empty{display:none}.reading-tools [role=status]{font-size:12px}
+.comfortable-reading :is(p,li,textarea,.portfolio-document,.coach-statement){line-height:1.85;letter-spacing:.015em;word-spacing:.05em}
+.reduce-motion *,.reduce-motion *::before,.reduce-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+@media(max-width:760px){.reading-tools{bottom:80px;right:12px}.reading-tools [role=status]{max-width:250px}}
+
+.reading-tools-inline{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:8px}.reading-tools-inline [role=status]{font-size:12px}
+
+.interface-preferences .toggle-label{flex:1}.interface-preferences .toggle{border:1px solid var(--muted);padding:2px;flex-shrink:0}.interface-preferences .toggle-row input:checked+.toggle{background:var(--forest);border-color:var(--forest)}.interface-preferences .toggle-row input:focus-visible+.toggle{outline-color:var(--forest)}
+@media(max-width:760px){.settings-grid{grid-template-columns:1fr}.school-year-control{flex-direction:column;align-items:stretch}}

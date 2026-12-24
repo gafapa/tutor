@@ -18,6 +18,7 @@ Read [Moodle-first alpha](moodle-first-alpha.md) for the current onboarding, pro
 ## Learning and Moodle workflows
 
 - [Student experience and curriculum support](student-experience.md).
+- [0.24 practice, resilience and interface languages](learning-support-0.24.md).
 
 - [Guided learning cycle](guided-learning-cycle.md).
 - [Course setup](moodle-course-setup.md) and [supported content](moodle-content-development.md).
@@ -25,9 +26,10 @@ Read [Moodle-first alpha](moodle-first-alpha.md) for the current onboarding, pro
 - [Attempt comparison](moodle-attempt-comparison.md) and [comparison reflections](moodle-comparison-reflections.md).
 - [Submission copies in the portfolio](moodle-submission-portfolio.md).
 - [Portfolio practice tasks](portfolio-practice-tasks.md).
+- [Local portfolio export](portfolio-export.md).
 
 ## Qualification records
 
-Start with [Windows 0.23.1 portable layout](windows-0.23.1-verification.md) and the [0.23 student-feature verification](windows-0.23-verification.md). The [verification history](verification-history.md) links previous records and distinguishes historical installer checks from the portable ZIP. Local receipts/screenshots remain in ignored development directories; tracked documents summarize their scope and limits. Historical build provenance is preserved after later source commits.
+Start with [Windows 0.24 qualification](windows-0.24-verification.md). The [verification history](verification-history.md) links previous records, including the [0.23.1 portable layout](windows-0.23.1-verification.md), and distinguishes historical installer checks from the portable ZIP. Local receipts/screenshots remain in ignored development directories; tracked documents summarize their scope and limits. Historical build provenance is preserved after later source commits.
 
 The [synthetic Moodle fixture guide](../tests/fixtures/moodle-live/README.md) describes test courses and deliberately varied example answers. Course provisioning/grading are separate authorized development operations; Tutor Local cannot perform them.

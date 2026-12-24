@@ -55,4 +55,5 @@ export interface EducationAPI {
   reviewFlashcard(input: { id: string; rating: RecallRating }): Promise<CardReview>;
   savePortfolio(input: PortfolioInput): Promise<PortfolioEntry>;
   deletePortfolio(id: string): Promise<void>;
+  exportPortfolio(input: { subjectId: string; format: 'html' | 'json' }): Promise<boolean>;
 }

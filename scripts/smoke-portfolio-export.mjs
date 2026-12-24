@@ -1,0 +1,63 @@
+import { prepareTestWindow } from './test-profile.mjs';
+import { _electron as electron } from 'playwright';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { resolve, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const packaged = process.argv.includes('--packaged'), prefix = packaged ? 'packaged-' : '';
+const evidencePath = name => `test-results/${prefix}${name}`;
+const directory = resolve('.tools/portfolio-export-test', randomUUID());
+await mkdir(directory, { recursive: true }); await mkdir('test-results', { recursive: true });
+const env = { ...process.env, TUTOR_DATA_DIR: directory, TUTOR_SMOKE: '1' }; delete env.ELECTRON_RUN_AS_NODE;
+let app, window; const errors = [];
+try {
+  app = await electron.launch({ executablePath: packaged ? resolve('release/win-unpacked/Tutor Local.exe') : require('electron'), args: packaged ? [] : ['.'], env, timeout: 90000 });
+  window = await app.firstWindow(); window.setDefaultTimeout(60000); await prepareTestWindow(window);
+  window.on('pageerror', error => errors.push(error.message));
+  const subject = await window.evaluate(() => window.tutor.createDemo());
+  const entry = await window.evaluate(subjectId => window.tutor.savePortfolio({ subjectId, title: 'Mi trabajo completo', kind: 'work', content: '<script>window.injected=true</script>\n' + 'Texto conservado. '.repeat(1000) + 'FINAL COMPLETO', reflection: 'Revisé mis pasos.', conceptIds: [], evidenceIds: [] }), subject.id);
+  await window.reload(); await window.getByRole('button', { name: 'Portfolio', exact: true }).click();
+  await window.getByRole('textbox', { name: 'Buscar en el portfolio', exact: true }).fill('no matching entry');
+  await window.getByRole('button', { name: 'Exportar portfolio', exact: true }).click();
+  const htmlPath = join(directory, 'portfolio.html');
+  await app.evaluate(({ dialog }, path) => { dialog.showSaveDialog = async () => ({ canceled: false, filePath: path }); }, htmlPath);
+  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setBounds({ width: 1400, height: 1000 }));
+  await window.screenshot({ path: evidencePath('portfolio-export-wide.png') });
+  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setBounds({ width: 960, height: 700 }));
+  assert.equal(await window.evaluate(() => { const dialog = document.querySelector('dialog[open]'); return dialog.scrollWidth <= dialog.clientWidth + 2; }), true);
+  await window.screenshot({ path: evidencePath('portfolio-export-narrow.png') });
+  await window.getByRole('button', { name: 'Guardar portfolio', exact: true }).click();
+  await window.getByRole('dialog').waitFor({ state: 'hidden' });
+  const html = await readFile(htmlPath, 'utf8'); assert.ok(html.includes('FINAL COMPLETO')); assert.ok(!html.includes('<script>'));
+  await window.getByRole('button', { name: 'Exportar portfolio', exact: true }).click();
+  await window.getByLabel('Formato del portfolio', { exact: true }).selectOption('json');
+  const jsonPath = join(directory, 'portfolio.json');
+  await app.evaluate(({ dialog }, path) => { dialog.showSaveDialog = async () => ({ canceled: false, filePath: path }); }, jsonPath);
+  await window.getByRole('button', { name: 'Guardar portfolio', exact: true }).click(); await window.getByRole('dialog').waitFor({ state: 'hidden' });
+  const json = JSON.parse(await readFile(jsonPath, 'utf8')); assert.equal(json.entries[0].content, entry.content); assert.equal(json.entries.length, 1);
+  await app.evaluate(({ dialog }) => { dialog.showSaveDialog = async () => ({ canceled: true }); });
+  assert.equal(await window.evaluate(subjectId => window.tutor.exportPortfolio({ subjectId, format: 'json' }), subject.id), false);
+  // A renderer mutation while the native dialog is pending must invalidate the export.
+  await app.evaluate(({ dialog }, path) => { dialog.showSaveDialog = () => new Promise(done => { globalThis.finishPortfolioDialog = () => done({ canceled: false, filePath: path }); }); }, join(directory, 'stale.json'));
+  await window.evaluate(subjectId => { window.pendingExport = window.tutor.exportPortfolio({ subjectId, format: 'json' }).then(() => '', error => error.message); }, subject.id);
+  await window.evaluate(subjectId => window.tutor.savePortfolio({ subjectId, title: 'Nuevo trabajo', kind: 'reflection', content: 'Cambió el contexto.', reflection: '', conceptIds: [], evidenceIds: [] }), subject.id);
+  await app.evaluate(() => globalThis.finishPortfolioDialog());
+  assert.match(await window.evaluate(() => window.pendingExport), /ha cambiado/);
+  await assert.rejects(readFile(join(directory, 'stale.json')), { code: 'ENOENT' });
+  assert.equal((await window.evaluate(() => window.tutor.snapshot())).portfolio.length, 2);
+  const documentWindow = app.waitForEvent('window');
+  await app.evaluate(async ({ BrowserWindow }, url) => { const view = new BrowserWindow({ show: true, width: 1000, height: 900, webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true } }); await view.loadURL(url); }, pathToFileURL(htmlPath).href);
+  const page = await documentWindow; page.setDefaultTimeout(60000); await page.waitForLoadState('domcontentloaded');
+  assert.equal(await page.evaluate(() => window.injected), undefined);
+  assert.ok((await page.locator('main').innerText()).includes(entry.content));
+  await page.screenshot({ path: evidencePath('portfolio-export-document.png'), fullPage: false });
+  await page.close();
+  assert.deepEqual(errors, []);
+  await writeFile(evidencePath('portfolio-export-verification.json'), JSON.stringify({ checkedAt: new Date().toISOString(), packaged, filteredListExportsWholeSubject: true, fullText: true, htmlAndJson: true, canceledDialog: true, staleContextRejected: true, escapedContent: true, errors }, null, 2));
+  console.log('Portfolio HTML/JSON export verified through the desktop UI, cancellation and stale context.');
+} catch (error) { await window?.screenshot({ path: evidencePath('portfolio-export-failure.png') }).catch(() => {}); throw error; }
+finally { await app?.close(); }
